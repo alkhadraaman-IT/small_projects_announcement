@@ -17,16 +17,20 @@ Route::get('/image/{filename}', function ($filename) {
 
 
 Route::get('/storage/{path}', function ($path) {
-    $file = storage_path('app/public/' . $path);
+    $root = realpath(storage_path('app/public'));
+    abort_if($root === false, 404);
 
-    if (!file_exists($file)) {
-        abort(404);
-    }
+    $file = realpath($root . DIRECTORY_SEPARATOR . $path);
+    abort_unless(
+        $file !== false && str_starts_with($file, $root . DIRECTORY_SEPARATOR) && is_file($file),
+        404
+    );
 
-    return response()->file($file)
-        ->header('Access-Control-Allow-Origin', '*')
-        ->header('Access-Control-Allow-Methods', 'GET, OPTIONS')
-        ->header('Access-Control-Allow-Headers', 'Origin, Content-Type, Accept, Authorization');
+    return response()->file($file, [
+        'Access-Control-Allow-Origin' => '*',
+        'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+        'Access-Control-Allow-Headers' => 'Origin, Content-Type, Accept, Authorization',
+    ]);
 })->where('path', '.*');
 
 
