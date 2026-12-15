@@ -1,37 +1,43 @@
 import 'package:flutter/material.dart';
-import 'package:small_stores_test/addannouncement.dart';
-import 'package:small_stores_test/addproduct.dart';
-import 'package:small_stores_test/addstore.dart';
-import 'package:small_stores_test/announcement.dart';
-import 'package:small_stores_test/chekpasswordcode.dart';
-import 'package:small_stores_test/createuser.dart';
-import 'package:small_stores_test/editproduct.dart';
-import 'package:small_stores_test/firstlaunch.dart';
-import 'package:small_stores_test/forgotpassword.dart';
-import 'package:small_stores_test/login.dart';
-import 'package:small_stores_test/mainpageadmin.dart';
-import 'package:small_stores_test/product.dart';
-import 'package:small_stores_test/profile.dart';
-import 'package:small_stores_test/restpassword.dart';
-import 'package:small_stores_test/showmystoredata.dart';
-import 'about.dart';
-import 'editprofile.dart';
-import 'home.dart';
-import 'mainpageuser.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:small_stores_test/views/addannouncement.dart';
+import 'package:small_stores_test/views/addproduct.dart';
+import 'package:small_stores_test/views/addstore.dart';
+import 'package:small_stores_test/views/announcement.dart';
+import 'package:small_stores_test/views/chekpasswordcode.dart';
+import 'package:small_stores_test/views/createuser.dart';
+import 'package:small_stores_test/views/editproduct.dart';
+import 'package:small_stores_test/views/firstlaunch.dart';
+import 'package:small_stores_test/views/forgotpassword.dart';
+import 'package:small_stores_test/views/login.dart';
+import 'package:small_stores_test/views/product.dart';
+import 'package:small_stores_test/views/profile.dart';
+import 'package:small_stores_test/views/restpassword.dart';
+import 'package:small_stores_test/views/showmystoredata.dart';
+import 'core/theme/style.dart';
+import 'views/about.dart';
+import 'views/editprofile.dart';
+import 'views/home.dart';
 import 'models/usermodel.dart';
-import 'showproduct.dart';
-import 'showstore.dart';
-import 'showstoredata.dart';
-import 'splashscreen.dart';
-import 'store.dart';
-import 'style.dart';
-import 'variables.dart';
+import 'views/showproduct.dart';
+import 'views/showstore.dart';
+import 'views/showstoredata.dart';
+import 'views/splashscreen.dart';
+import 'views/store.dart';
+import 'core/constants/variables.dart';
+
+// TODO: remove appContainer in Phase 2 when screens become ConsumerWidget.
+// The container is owned by the app process and lives for its entire lifetime.
+late final ProviderContainer appContainer;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await loadColor(); // تحميل اللون من الذاكرة
   await loadLanguage(); // تحميل اللغة من الذاكرة
-  runApp(MyApp());
+  appContainer = ProviderContainer();
+  runApp(
+    UncontrolledProviderScope(container: appContainer, child: const MyApp()),
+  );
 }
 
 class MyApp extends StatefulWidget {
@@ -45,7 +51,6 @@ class MyAppState extends State<MyApp> {
   void updateTheme() {
     setState(() {}); // يعيد بناء الـ MaterialApp باللون الجديد
   }
-
 
   void updateLanguage(String lang) async {
     await saveLanguage(lang);
@@ -92,7 +97,8 @@ class MyAppState extends State<MyApp> {
       ),
       builder: (context, child) {
         return Directionality(
-          textDirection: language_app == "ar" ? TextDirection.rtl : TextDirection.ltr,
+          textDirection:
+              language_app == "ar" ? TextDirection.rtl : TextDirection.ltr,
           child: child!,
         );
       },

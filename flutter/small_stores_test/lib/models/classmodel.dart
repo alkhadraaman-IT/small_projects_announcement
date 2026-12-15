@@ -7,7 +7,6 @@ class ClassModel {
     required this.id,
     required this.class_name,
     required this.class_name_english,
-
   });
 
   // Factory method to convert JSON to Product object
