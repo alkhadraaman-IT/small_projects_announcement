@@ -1,8 +1,8 @@
 class ProductModel {
   final int id;
-  final int store_id ;
+  final int store_id;
   final String product_name;
-  final int type_id ;
+  final int type_id;
   final String product_description;
   final String product_price;
   int product_available;
@@ -14,10 +14,10 @@ class ProductModel {
 
   ProductModel({
     required this.id,
-    required this.store_id ,
+    required this.store_id,
     required this.product_name,
     required this.type_id,
-    required this.product_description ,
+    required this.product_description,
     required this.product_price,
     required this.product_available,
     required this.product_state,
@@ -36,11 +36,11 @@ class ProductModel {
       store_id: int.parse(productData['store_id'].toString()), // المشكلة هنا
       product_name: productData['product_name'],
       type_id: int.parse(productData['type_id'].toString()), // المشكلة هنا
-      product_description: productData['product_description'] ,
-      product_price : productData['product_price'].toString(),
+      product_description: productData['product_description'],
+      product_price: productData['product_price'].toString(),
       product_available: productData['product_available'] ?? 1,
       product_state: productData['product_state'] ?? 1,
-      product_photo_1: productData['product_photo_1'] ,
+      product_photo_1: productData['product_photo_1'],
       product_photo_2: productData['product_photo_2'],
       product_photo_3: productData['product_photo_3'],
       product_photo_4: productData['product_photo_4'],

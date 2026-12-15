@@ -1,24 +1,24 @@
-import '../variables.dart';
+import '../core/constants/variables.dart';
 
 class User {
   final int id;
-  final String name ;
-  final String phone   ;
-  final String email  ;
-  final String password ;
-  final String? profile_photo ;
-  final int type ;
-  final int status ;
+  final String name;
+  final String phone;
+  final String email;
+  final String password;
+  final String? profile_photo;
+  final int type;
+  final int status;
 
   User({
     required this.id,
-    required this.name ,
-    required this.phone   ,
-    required this.email   ,
-    required this.password  ,
-    this.profile_photo  ,
-    required this.type  ,
-    required this.status ,
+    required this.name,
+    required this.phone,
+    required this.email,
+    required this.password,
+    this.profile_photo,
+    required this.type,
+    required this.status,
   });
 
   // Factory method to convert JSON to Product object
@@ -32,8 +32,14 @@ class User {
       email: userData['email'],
       password: '', // لأن السيرفر لا يرجع كلمة المرور
       profile_photo: userData['profile_photo']?.toString() ?? image_user_path,
-      type: userData['type'] is int ? userData['type'] : int.tryParse(userData['type'].toString()) ?? 1,
-      status: userData['status'] is int ? userData['status'] : int.tryParse(userData['status'].toString()) ?? 1,
+      type:
+          userData['type'] is int
+              ? userData['type']
+              : int.tryParse(userData['type'].toString()) ?? 1,
+      status:
+          userData['status'] is int
+              ? userData['status']
+              : int.tryParse(userData['status'].toString()) ?? 1,
     );
   }
 
@@ -54,5 +60,4 @@ class User {
 
     return data;
   }
-
 }

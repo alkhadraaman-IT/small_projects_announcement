@@ -1,15 +1,15 @@
-class StoreModel  {
+class StoreModel {
   final int id;
   final int user_id;
   final String store_name;
   final String store_phone;
   final String store_place;
   final int class_id;
-  final String store_description ;
+  final String store_description;
   final int store_state;
   final String store_photo;
 
-  StoreModel ({
+  StoreModel({
     required this.id,
     required this.user_id,
     required this.store_name,
@@ -37,9 +37,6 @@ class StoreModel  {
       store_photo: storeData['store_photo']?.toString() ?? '',
     );
   }
-
-
-
 
   Map<String, dynamic> toJson() {
     return {
