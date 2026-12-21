@@ -10,6 +10,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommentController;
 
 //تجربة الاتصال
 
@@ -77,4 +78,7 @@ Route::controller(AuthController::class)->group(function () {
     Route::patch('/announcement/delete/{id}', [AnnouncementController::class, 'destroy']); // عرض متحر معين
     Route::get('/announcement/view/user/{id}', [AnnouncementController::class, 'getUserAnnouncements']); // عرض جميع الإعلانات
 
+        //  (Comments)
+    Route::post('/comments/add', [CommentController::class, 'store']);
+    Route::get('/comments/view/{productId}', [CommentController::class, 'index']);
 });
